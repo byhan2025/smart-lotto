@@ -113,10 +113,10 @@
 
   <div class="card stat-banner">
     <div class="stat-top">
-      <span>지난주(1252회) 당첨번호</span>
-      <span class="badge">✨ 슈퍼컴 두뇌 가동중</span>
+      <span id="latest-label">지난주(1252회) 당첨번호</span>
+      <span class="badge" id="brain-badge">✨ 슈퍼컴 두뇌 가동중</span>
     </div>
-    <div style="font-size:13px; font-weight:800; color:#fff;">
+    <div id="latest-nums" style="font-size:13px; font-weight:800; color:#fff;">
       9 · 19 · 23 · 28 · 33 · 44 + 보너스 43
     </div>
     <div class="chips">
@@ -277,6 +277,76 @@
       grid.appendChild(btn);
     }
     renderSaved();
+    syncLatestBrain();
+  }
+
+  async function syncLatestBrain() {
+    try {
+      const res = await fetch('https://smok95.github.io/lotto/results/all.json', { cache: 'no-store' });
+      if (!res.ok) return;
+      const hist = await res.json();
+      if (!Array.isArray(hist) || hist.length <= STATS.total_draws) {
+        document.getElementById('brain-badge').textContent = `✨ ${STATS.latest_draw}회 최신 학습완료`;
+        return;
+      }
+      hist.sort((a, b) => a.draw_no - b.draw_no);
+      const N = hist.length;
+      const latest = hist[N - 1];
+      const latestNums = [...latest.numbers].sort((a, b) => a - b);
+
+      // 베이지안 + 마르코프 전이행렬 실시간 재학습
+      const alpha = 2.0;
+      const totalCnt = {};
+      const coPrev = {};
+      const prevOcc = {};
+      for (let i = 1; i <= 45; i++) { totalCnt[i] = 0; coPrev[i] = {}; prevOcc[i] = 0; }
+      for (let idx = 0; idx < N; idx++) {
+        for (const n of hist[idx].numbers) totalCnt[n]++;
+        if (idx > 0) {
+          for (const p of hist[idx - 1].numbers) {
+            prevOcc[p]++;
+            for (const c of hist[idx].numbers) coPrev[p][c] = (coPrev[p][c] || 0) + 1;
+          }
+        }
+      }
+      for (let c = 1; c <= 45; c++) {
+        STATS.bayes_prob[String(c)] = Number((((totalCnt[c] + alpha) / (N * 6 + 45 * alpha)) * 45).toFixed(4));
+        let mk = 0;
+        for (const p of latestNums) {
+          mk += ((coPrev[p][c] || 0) + 1.0) / (prevOcc[p] + 7.5) / (6 / 45);
+        }
+        STATS.markov_scores[String(c)] = Number((mk / 6.0).toFixed(4));
+      }
+
+      // 핫·콜드·이월·이웃수 갱신
+      const f15 = {};
+      for (let i = 1; i <= 45; i++) f15[i] = 0;
+      for (const d of hist.slice(-15)) for (const n of d.numbers) f15[n]++;
+      const mg = {};
+      for (let n = 1; n <= 45; n++) {
+        let g = 0;
+        for (let i = N - 1; i >= 0; i--) { if (hist[i].numbers.includes(n)) break; g++; }
+        mg[n] = g;
+      }
+      STATS.latest_draw = latest.draw_no;
+      STATS.latest_date = latest.date.slice(0, 10);
+      STATS.latest_numbers = latestNums;
+      STATS.latest_bonus = latest.bonus_no;
+      STATS.total_draws = N;
+      STATS.carryover = latestNums;
+      const nb = new Set();
+      for (const x of latestNums) { if (x > 1) nb.add(x - 1); if (x < 45) nb.add(x + 1); }
+      for (const x of latestNums) nb.delete(x);
+      STATS.neighbors = [...nb].sort((a, b) => a - b);
+      STATS.hot_15 = Object.keys(f15).map(Number).sort((a, b) => f15[b] - f15[a] || a - b);
+      STATS.cold_gap = Object.keys(mg).map(Number).sort((a, b) => mg[b] - mg[a] || a - b);
+      STATS.freq_15 = f15;
+      STATS.miss_gap = mg;
+
+      document.getElementById('latest-label').textContent = `지난주(${latest.draw_no}회) 당첨번호`;
+      document.getElementById('latest-nums').textContent = latestNums.join(' · ') + ` + 보너스 ${latest.bonus_no}`;
+      document.getElementById('brain-badge').textContent = `⚡ ${latest.draw_no}회 실시간 자가학습 완료`;
+    } catch (e) {}
   }
 
   function quickDream(word) {
@@ -850,6 +920,76 @@
   function clearSaved() {
     localStorage.removeItem('smart_lotto_saved');
     renderSaved();
+    syncLatestBrain();
+  }
+
+  async function syncLatestBrain() {
+    try {
+      const res = await fetch('https://smok95.github.io/lotto/results/all.json', { cache: 'no-store' });
+      if (!res.ok) return;
+      const hist = await res.json();
+      if (!Array.isArray(hist) || hist.length <= STATS.total_draws) {
+        document.getElementById('brain-badge').textContent = `✨ ${STATS.latest_draw}회 최신 학습완료`;
+        return;
+      }
+      hist.sort((a, b) => a.draw_no - b.draw_no);
+      const N = hist.length;
+      const latest = hist[N - 1];
+      const latestNums = [...latest.numbers].sort((a, b) => a - b);
+
+      // 베이지안 + 마르코프 전이행렬 실시간 재학습
+      const alpha = 2.0;
+      const totalCnt = {};
+      const coPrev = {};
+      const prevOcc = {};
+      for (let i = 1; i <= 45; i++) { totalCnt[i] = 0; coPrev[i] = {}; prevOcc[i] = 0; }
+      for (let idx = 0; idx < N; idx++) {
+        for (const n of hist[idx].numbers) totalCnt[n]++;
+        if (idx > 0) {
+          for (const p of hist[idx - 1].numbers) {
+            prevOcc[p]++;
+            for (const c of hist[idx].numbers) coPrev[p][c] = (coPrev[p][c] || 0) + 1;
+          }
+        }
+      }
+      for (let c = 1; c <= 45; c++) {
+        STATS.bayes_prob[String(c)] = Number((((totalCnt[c] + alpha) / (N * 6 + 45 * alpha)) * 45).toFixed(4));
+        let mk = 0;
+        for (const p of latestNums) {
+          mk += ((coPrev[p][c] || 0) + 1.0) / (prevOcc[p] + 7.5) / (6 / 45);
+        }
+        STATS.markov_scores[String(c)] = Number((mk / 6.0).toFixed(4));
+      }
+
+      // 핫·콜드·이월·이웃수 갱신
+      const f15 = {};
+      for (let i = 1; i <= 45; i++) f15[i] = 0;
+      for (const d of hist.slice(-15)) for (const n of d.numbers) f15[n]++;
+      const mg = {};
+      for (let n = 1; n <= 45; n++) {
+        let g = 0;
+        for (let i = N - 1; i >= 0; i--) { if (hist[i].numbers.includes(n)) break; g++; }
+        mg[n] = g;
+      }
+      STATS.latest_draw = latest.draw_no;
+      STATS.latest_date = latest.date.slice(0, 10);
+      STATS.latest_numbers = latestNums;
+      STATS.latest_bonus = latest.bonus_no;
+      STATS.total_draws = N;
+      STATS.carryover = latestNums;
+      const nb = new Set();
+      for (const x of latestNums) { if (x > 1) nb.add(x - 1); if (x < 45) nb.add(x + 1); }
+      for (const x of latestNums) nb.delete(x);
+      STATS.neighbors = [...nb].sort((a, b) => a - b);
+      STATS.hot_15 = Object.keys(f15).map(Number).sort((a, b) => f15[b] - f15[a] || a - b);
+      STATS.cold_gap = Object.keys(mg).map(Number).sort((a, b) => mg[b] - mg[a] || a - b);
+      STATS.freq_15 = f15;
+      STATS.miss_gap = mg;
+
+      document.getElementById('latest-label').textContent = `지난주(${latest.draw_no}회) 당첨번호`;
+      document.getElementById('latest-nums').textContent = latestNums.join(' · ') + ` + 보너스 ${latest.bonus_no}`;
+      document.getElementById('brain-badge').textContent = `⚡ ${latest.draw_no}회 실시간 자가학습 완료`;
+    } catch (e) {}
   }
 
   init();
