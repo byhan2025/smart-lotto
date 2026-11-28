@@ -123,8 +123,20 @@
     <div class="dream-tags">
       <span class="d-tag" onclick="quickDream('돼지꿈')">🐷 돼지꿈</span>
       <span class="d-tag" onclick="quickDream('황금용')">🐉 황금용</span>
-      <span class="d-tag" onclick="quickDream('대박예감')">⚡ 대박예감</span>
+      <span class="d-tag" onclick="quickDream('똥꿈')">💩 똥꿈</span>
+      <span class="d-tag" onclick="quickDream('돈다발')">💰 돈다발</span>
       <span class="d-tag" onclick="quickDream('조상님')">✨ 조상님</span>
+      <span class="d-tag" onclick="quickDream('불길')">🔥 불길</span>
+      <span class="d-tag" onclick="quickDream('맑은물')">🌊 맑은물</span>
+      <span class="d-tag" onclick="quickDream('큰뱀')">🐍 큰뱀</span>
+      <span class="d-tag" onclick="quickDream('호랑이')">🐯 호랑이</span>
+      <span class="d-tag" onclick="quickDream('네잎클로버')">🍀 네잎클로버</span>
+      <span class="d-tag" onclick="quickDream('대박예감')">⚡ 대박예감</span>
+      <span class="d-tag" onclick="quickDream('내집마련')">🏠 내집마련</span>
+      <span class="d-tag" onclick="quickDream('새차')">🚗 새차</span>
+      <span class="d-tag" onclick="quickDream('아기')">👶 아기</span>
+      <span class="d-tag" onclick="quickDream('로또명당')">🏪 로또명당</span>
+      <span class="d-tag" onclick="quickDream('오늘기분최고')">🥳 기분최고</span>
     </div>
   </div>
 
@@ -622,7 +634,10 @@
         <div class="balls">${balls}</div>
         <div class="g-meta">
           <span class="g-tags">${g.tags.slice(0,3).join(' · ') || '균형 조합'}</span>
-          <button class="paper-toggle" onclick="document.getElementById('pg-${idx}').classList.toggle('open')">용지 위치</button>
+          <div style="display:flex; gap:5px;">
+            <button class="paper-toggle" onclick="saveOneGame(${idx})">💾 저장</button>
+            <button class="paper-toggle" onclick="document.getElementById('pg-${idx}').classList.toggle('open')">용지 위치</button>
+          </div>
         </div>
         <div class="paper-grid" id="pg-${idx}">${paperCells}</div>
       `;
@@ -644,6 +659,18 @@
     lastGames.forEach(g => { txt += `[${g.label}] ${g.nums.map(n => String(n).padStart(2,'0')).join(', ')}
 `; });
     navigator.clipboard.writeText(txt).then(() => showToast('번호가 복사되었어요!'));
+  }
+
+  function saveOneGame(idx) {
+    const g = lastGames[idx];
+    if (!g) return;
+    const saved = JSON.parse(localStorage.getItem('smart_lotto_saved') || '[]');
+    const now = new Date().toLocaleDateString('ko-KR', { month:'numeric', day:'numeric' });
+    saved.unshift({ date: now + ' (' + g.label + ')', nums: g.nums });
+    localStorage.setItem('smart_lotto_saved', JSON.stringify(saved.slice(0, 20)));
+    renderSaved();
+    beep(740, 0.09);
+    showToast(`${g.label}게임을 번호함에 저장했어요!`);
   }
 
   function saveMySet() {
