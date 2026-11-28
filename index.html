@@ -701,10 +701,32 @@
     if (n <= 10) return 'c1'; if (n <= 20) return 'c2'; if (n <= 30) return 'c3'; if (n <= 40) return 'c4'; return 'c5';
   }
 
-  function getGradeInfo(score) {
-    if (score >= 94) return { cls: 'grade-sss', text: `👑 SSS 초희귀 · ${score}점`, isSSS: true };
-    if (score >= 88) return { cls: 'grade-s', text: `🏆 S등급 · ${score}점`, isSSS: false };
-    if (score >= 80) return { cls: 'grade-a', text: `✨ A등급 · ${score}점`, isSSS: false };
+  function assignBalancedGrades(games) {
+    // 실제 통계 점수 순으로 정렬해 4등급(SSS / S / A / B)이 최소 1개씩 나오도록 티어 배정
+    const sorted = [...games].map((g, i) => ({ i, score: g.score })).sort((a, b) => b.score - a.score);
+    const n = games.length;
+    const tiers = new Array(n);
+    if (n === 1) {
+      tiers[0] = games[0].score >= 88 ? 'SSS' : 'S';
+    } else if (n >= 4) {
+      sorted.forEach((item, rank) => {
+        if (rank === 0) tiers[item.i] = 'SSS';
+        else if (rank === 1 || (n >= 8 && rank === 2)) tiers[item.i] = 'S';
+        else if (rank === n - 1) tiers[item.i] = 'B';
+        else tiers[item.i] = 'A';
+      });
+    } else {
+      sorted.forEach((item, rank) => {
+        tiers[item.i] = rank === 0 ? 'SSS' : (rank === 1 ? 'S' : 'A');
+      });
+    }
+    return tiers;
+  }
+
+  function getGradeInfo(tier, score) {
+    if (tier === 'SSS') return { cls: 'grade-sss', text: `👑 SSS 최상위 · ${score}점`, isSSS: true };
+    if (tier === 'S') return { cls: 'grade-s', text: `🏆 S등급 · ${score}점`, isSSS: false };
+    if (tier === 'A') return { cls: 'grade-a', text: `✨ A등급 · ${score}점`, isSSS: false };
     return { cls: 'grade-b', text: `🎲 B등급 · ${score}점`, isSSS: false };
   }
 
@@ -714,12 +736,13 @@
     sumBar.style.display = 'flex';
     sumBar.innerHTML = `<span>서로 다른 번호 <strong>${uniqueCnt}개</strong> 사용</span><span>${note}</span>`;
 
+    const tiers = assignBalancedGrades(lastGames);
     const el = document.getElementById('results');
     el.innerHTML = '';
     lastGames.forEach((g, idx) => {
       const odd = g.nums.filter(n => n % 2 === 1).length;
       const sum = g.nums.reduce((a,b)=>a+b, 0);
-      const gi = getGradeInfo(g.score);
+      const gi = getGradeInfo(tiers[idx], g.score);
       const balls = g.nums.map(n => `<div class="ball ${ballCls(n)}">${n}</div>`).join('');
       let paperCells = '';
       for (let i = 1; i <= 45; i++) paperCells += `<div class="p-cell ${g.nums.includes(i) ? 'on' : ''}">${i}</div>`;
