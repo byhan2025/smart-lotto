@@ -3,44 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>스마트 로또 6/45 · 통계 두뇌 생성기</title>
+  <title>스마트 로또 6/45 · 연구소 에디션</title>
   <style>
     :root {
-      --bg: #08111f;
+      --bg: #07101e;
       --card: #101d33;
       --card-2: #0b1526;
       --line: #233554;
       --accent: #3b82f6;
       --accent-2: #10b981;
+      --danger: #ef4444;
       --text: #f8fafc;
       --sub: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif; }
-    body { background: radial-gradient(circle at top, #132544 0%, var(--bg) 55%); color: var(--text); display: flex; justify-content: center; padding: 16px 14px 48px; min-height: 100vh; }
-    .wrap { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 14px; }
-    header { text-align: center; padding: 8px 0 4px; }
+    body { background: radial-gradient(circle at top, #14284a 0%, var(--bg) 55%); color: var(--text); display: flex; justify-content: center; padding: 14px 12px 60px; min-height: 100vh; }
+    .wrap { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 13px; }
+    header { text-align: center; padding: 6px 0 2px; }
     header h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.4px; }
-    header p { font-size: 13px; color: var(--sub); margin-top: 4px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 15px; box-shadow: 0 10px 26px rgba(0,0,0,0.28); }
-    .stat-banner { display: flex; flex-direction: column; gap: 8px; background: linear-gradient(135deg, #102342, #0c192e); }
+    header p { font-size: 12px; color: var(--sub); margin-top: 4px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: 0 10px 26px rgba(0,0,0,0.28); }
+    .stat-banner { display: flex; flex-direction: column; gap: 8px; background: linear-gradient(135deg, #102444, #0c192e); }
     .stat-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--sub); }
     .badge { background: rgba(59,130,246,0.18); color: #93c5fd; border: 1px solid rgba(59,130,246,0.35); padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
     .chip { font-size: 11px; padding: 5px 9px; border-radius: 8px; background: var(--card-2); border: 1px solid var(--line); color: #cbd5e1; cursor: pointer; }
     .chip strong { color: #fff; }
-    .section-label { font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 8px; }
-    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-    .mode-btn { text-align: left; padding: 11px; border-radius: 11px; border: 1px solid var(--line); background: var(--card-2); color: var(--sub); cursor: pointer; transition: all 0.15s; }
-    .mode-btn.active { border-color: var(--accent); background: rgba(59,130,246,0.18); color: #fff; }
+    .tip-box { font-size: 11px; color: #fcd34d; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.25); padding: 8px 10px; border-radius: 10px; line-height: 1.45; }
+    .section-label { font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 13px; }
+    .mode-btn { text-align: left; padding: 11px; border-radius: 12px; border: 1px solid var(--line); background: var(--card-2); color: var(--sub); cursor: pointer; transition: all 0.15s; }
+    .mode-btn.active { border-color: var(--accent); background: rgba(59,130,246,0.2); color: #fff; box-shadow: 0 0 0 1px rgba(59,130,246,0.4); }
     .mode-btn .m-title { font-size: 13px; font-weight: 800; display: block; }
     .mode-btn .m-desc { font-size: 11px; color: var(--sub); margin-top: 3px; display: block; line-height: 1.35; }
     .mode-btn.active .m-desc { color: #bfdbfe; }
+    .picker-toggle { font-size: 11px; color: #60a5fa; background: none; border: none; cursor: pointer; font-weight: 700; }
+    .picker-grid { display: none; grid-template-columns: repeat(9, 1fr); gap: 5px; margin-bottom: 12px; padding: 10px; background: var(--card-2); border-radius: 12px; border: 1px solid var(--line); }
+    .picker-grid.open { display: grid; }
+    .p-num { height: 32px; border-radius: 8px; border: 1px solid #1e293b; background: #0f1b2e; color: #94a3b8; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .p-num.fix { background: var(--accent); border-color: #93c5fd; color: #fff; }
+    .p-num.exc { background: rgba(239,68,68,0.22); border-color: var(--danger); color: #fca5a5; text-decoration: line-through; }
+    .picker-legend { grid-column: 1 / -1; font-size: 10px; color: var(--sub); display: flex; justify-content: space-between; margin-bottom: 4px; }
     .row { display: flex; gap: 8px; margin-bottom: 10px; }
     .field { flex: 1; display: flex; flex-direction: column; gap: 4px; }
     .field label { font-size: 11px; color: var(--sub); font-weight: 600; }
     .field input, .field select { background: var(--card-2); border: 1px solid var(--line); border-radius: 9px; padding: 9px 10px; color: #fff; font-size: 13px; outline: none; width: 100%; }
     .field input:focus { border-color: var(--accent); }
-    .btn-gen { width: 100%; padding: 15px; border-radius: 12px; border: none; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 18px rgba(37,99,235,0.35); margin-top: 4px; }
+    .btn-gen { width: 100%; padding: 15px; border-radius: 12px; border: none; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 18px rgba(37,99,235,0.38); margin-top: 2px; }
     .btn-gen:active { transform: scale(0.985); }
     .error-box { display: none; margin-top: 10px; padding: 10px; border-radius: 10px; background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.4); color: #fca5a5; font-size: 12px; }
     .summary-bar { display: none; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 12px; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.32); font-size: 12px; color: #a7f3d0; gap: 8px; flex-wrap: wrap; }
@@ -63,7 +72,12 @@
     .paper-grid.open { display: grid; }
     .p-cell { text-align: center; font-size: 11px; padding: 5px 0; border-radius: 5px; border: 1px solid #1e293b; color: #475569; }
     .p-cell.on { background: var(--accent); border-color: #60a5fa; color: #fff; font-weight: 800; }
-    .btn-copy { display: none; width: 100%; padding: 13px; border-radius: 11px; border: 1px solid var(--line); background: var(--card); color: #cbd5e1; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .action-row { display: none; gap: 8px; }
+    .action-row.open { display: flex; }
+    .btn-sub { flex: 1; padding: 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--card); color: #cbd5e1; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .saved-card { display: none; }
+    .saved-card.open { display: block; }
+    .saved-item { font-size: 12px; color: #cbd5e1; padding: 6px 0; border-bottom: 1px solid #1e293b; display: flex; justify-content: space-between; }
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--accent-2); color: #052e16; padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 800; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
   </style>
 </head>
@@ -71,52 +85,63 @@
 <div class="wrap">
   <header>
     <h1>🎰 스마트 로또 6/45</h1>
-    <p>역대 1252회 당첨 확률 통계가 들어간 똑똑한 생성기</p>
+    <p>역대 1252회 당첨 통계가 계산해 주는 똑똑한 번호 연구소</p>
   </header>
 
   <div class="card stat-banner">
     <div class="stat-top">
       <span>지난주 당첨: <strong>1252회</strong> (2026-11-28)</span>
-      <span class="badge">8대 통계 두뇌 탑재</span>
+      <span class="badge">8대 통계 두뇌</span>
     </div>
     <div style="font-size:13px; font-weight:700; color:#e2e8f0;">
       9 · 19 · 23 · 28 · 33 · 44 + 보너스 43
     </div>
     <div class="chips">
-      <div class="chip" onclick="applyQuickFixed('hot')">🔥 요즘 자주 나온 번호: <strong>18, 13, 16, 23, 28</strong> (눌러서 넣기)</div>
-      <div class="chip" onclick="applyQuickFixed('cold')">❄️ 오래 안 나온 번호: <strong>17, 30, 3, 6, 15</strong></div>
+      <div class="chip" onclick="applyQuickFixed('hot')">🔥 대세 번호: <strong>18, 13, 16, 23, 28</strong> (눌러서 고정)</div>
+      <div class="chip" onclick="applyQuickFixed('cold')">❄️ 미출현 번호: <strong>17, 30, 3, 6, 15</strong></div>
     </div>
+    <div class="tip-box" id="tip-box"></div>
   </div>
 
   <div class="card">
-    <div class="section-label">어떻게 뽑을까요?</div>
+    <div class="section-label">
+      <span>오늘의 공략법을 골라주세요</span>
+      <button class="picker-toggle" onclick="togglePicker()">🎯 1~45 번호판 열기</button>
+    </div>
     <div class="mode-grid">
       <button class="mode-btn active" data-mode="sa_covering" onclick="setMode('sa_covering')">
-        <span class="m-title">🏆 당첨 확률 집중</span>
-        <span class="m-desc">핵심 번호로 5등·4등 당첨률을 높여요</span>
+        <span class="m-title">🎯 연구자 정석 조합</span>
+        <span class="m-desc">1,252회 황금비율 · 핵심 집중</span>
       </button>
       <button class="mode-btn" data-mode="ev_balance" onclick="setMode('ev_balance')">
-        <span class="m-title">💰 당첨금 지키기</span>
-        <span class="m-desc">남들이 많이 찍는 흔한 번호를 피해요</span>
+        <span class="m-title">🥷 1등 독식 전략</span>
+        <span class="m-desc">생일·줄번호 등 흔한 패턴 차단</span>
       </button>
       <button class="mode-btn" data-mode="coverage" onclick="setMode('coverage')">
-        <span class="m-title">🌈 골고루 분산</span>
-        <span class="m-desc">5게임 번호가 겹치지 않게 깔아줘요</span>
+        <span class="m-title">🕸️ 30칸 그물망 분산</span>
+        <span class="m-desc">5게임 번호 겹침 제로 배치</span>
       </button>
       <button class="mode-btn" data-mode="stat_hybrid" onclick="setMode('stat_hybrid')">
-        <span class="m-title">📈 최근 흐름 반영</span>
-        <span class="m-desc">자주 나온 번호·이웃수·궁합수를 섞어요</span>
+        <span class="m-title">🔥 핫·콜드 물살타기</span>
+        <span class="m-desc">대세+장기미출현+궁합수 결합</span>
       </button>
+    </div>
+
+    <div class="picker-grid" id="picker-grid">
+      <div class="picker-legend">
+        <span>1번 탭: 꼭 넣기(파랑) · 2번 탭: 빼기(빨강)</span>
+        <span style="cursor:pointer; color:#93c5fd;" onclick="clearInputs()">초기화</span>
+      </div>
     </div>
 
     <div class="row">
       <div class="field">
-        <label>꼭 넣고 싶은 번호 (비워도 돼요)</label>
-        <input type="text" id="input-fixed" placeholder="예: 7, 14" />
+        <label>꼭 넣고 싶은 번호</label>
+        <input type="text" id="input-fixed" placeholder="터치하거나 입력 (예: 7, 14)" oninput="syncPickerFromInputs()" />
       </div>
       <div class="field">
-        <label>빼고 싶은 번호 (비워도 돼요)</label>
-        <input type="text" id="input-excluded" placeholder="예: 4, 22" />
+        <label>빼고 싶은 번호</label>
+        <input type="text" id="input-excluded" placeholder="예: 4, 22" oninput="syncPickerFromInputs()" />
       </div>
     </div>
 
@@ -131,27 +156,95 @@
       </div>
     </div>
 
-    <button class="btn-gen" onclick="generate()">✨ 번호 추천 받기</button>
+    <button class="btn-gen" onclick="generate()">✨ 번호 조합 생성하기</button>
     <div class="error-box" id="error-box"></div>
   </div>
 
   <div class="summary-bar" id="summary-bar"></div>
   <div class="results" id="results"></div>
-  <button class="btn-copy" id="btn-copy" onclick="copyAll()">📋 번호 전체 복사하기</button>
+
+  <div class="action-row" id="action-row">
+    <button class="btn-sub" onclick="copyAll()">📋 전체 복사</button>
+    <button class="btn-sub" onclick="saveMySet()">💾 이번 주 번호 저장</button>
+  </div>
+
+  <div class="card saved-card" id="saved-card">
+    <div class="section-label">
+      <span>💾 내가 저장한 이번 주 번호</span>
+      <button class="picker-toggle" style="color:#fca5a5;" onclick="clearSaved()">비우기</button>
+    </div>
+    <div id="saved-list"></div>
+  </div>
 </div>
 
-<div class="toast" id="toast">번호가 복사되었어요!</div>
+<div class="toast" id="toast">완료되었어요!</div>
 
 <script>
   const STATS = {"latest_draw": 1252, "latest_date": "2026-11-28", "latest_numbers": [9, 19, 23, 28, 33, 44], "latest_bonus": 43, "total_draws": 1252, "hot_15": [18, 13, 16, 23, 28, 38, 42, 2, 11, 19], "cold_gap": [17, 30, 3, 6, 15, 39, 12, 37, 20, 7], "carryover": [9, 19, 23, 28, 33, 44], "neighbors": [8, 10, 18, 20, 22, 24, 27, 29, 32, 34, 43, 45], "freq_15": {"2": 3, "13": 5, "18": 6, "32": 3, "38": 4, "42": 4, "11": 3, "22": 3, "33": 2, "36": 2, "19": 3, "20": 1, "31": 2, "44": 3, "7": 1, "16": 5, "23": 4, "24": 3, "43": 2, "4": 2, "10": 1, "41": 1, "9": 2, "1": 2, "26": 1, "34": 2, "5": 2, "25": 2, "28": 4, "27": 3, "8": 1, "14": 2, "21": 1, "45": 2, "35": 1, "29": 1, "40": 1}, "miss_gap": {"1": 2, "2": 3, "3": 22, "4": 7, "5": 2, "6": 17, "7": 11, "8": 5, "9": 0, "10": 10, "11": 3, "12": 16, "13": 8, "14": 1, "15": 17, "16": 3, "17": 26, "18": 1, "19": 0, "20": 12, "21": 5, "22": 5, "23": 0, "24": 6, "25": 3, "26": 8, "27": 2, "28": 0, "29": 1, "30": 24, "31": 10, "32": 7, "33": 0, "34": 3, "35": 3, "36": 4, "37": 15, "38": 4, "39": 17, "40": 1, "41": 10, "42": 4, "43": 9, "44": 0, "45": 1}, "top_pairs": [[11, 21, 34], [33, 40, 33], [37, 40, 31], [6, 38, 31], [1, 28, 31], [10, 31, 31], [12, 24, 31], [24, 27, 30], [34, 42, 30], [19, 21, 29], [14, 15, 29], [3, 13, 29], [13, 33, 29], [3, 20, 29], [3, 24, 29], [15, 34, 29], [12, 34, 29], [18, 31, 28], [13, 18, 28], [18, 38, 28], [12, 15, 28], [3, 27, 28], [6, 28, 28], [30, 34, 28], [18, 45, 28]]};
   const PRIMES = new Set([2,3,5,7,11,13,17,19,23,29,31,37,41,43]);
-  // 역대 1~1252회 실측 확률표 (두뇌 가중치)
   const ODD_PROB = { 3: 0.332, 4: 0.265, 2: 0.228, 5: 0.079, 1: 0.067, 6: 0.015, 0: 0.014 };
   const LOW_PROB = { 3: 0.331, 2: 0.252, 4: 0.226, 1: 0.090, 5: 0.075, 0: 0.014, 6: 0.013 };
   const PRIME_PROB = { 2: 0.359, 1: 0.293, 3: 0.203, 0: 0.087, 4: 0.051, 5: 0.006 };
+  const TIPS = [
+    "💡 1~31 생일 번호만으로 6개를 찍으면, 당첨돼도 1등 당첨자가 평균보다 많아 수령액이 줄어듭니다.",
+    "💡 역대 1,252회 중 합계 121~155 구간이 42.5%로 가장 자주 나왔고, 홀짝 3:3 비율이 33.2%로 1위입니다.",
+    "💡 직전 회차에서 1개 번호가 다시 나오는 '이월수' 확률은 42.5%, 옆 번호(±1)가 나오는 '이웃수'는 67.3%입니다.",
+    "💡 소수(2·3·5·7·11 등)가 1~3개 섞인 조합이 역대 당첨의 85.5%를 차지합니다."
+  ];
 
   let currentMode = 'sa_covering';
   let lastGames = [];
+
+  function init() {
+    document.getElementById('tip-box').textContent = TIPS[Math.floor(Math.random() * TIPS.length)];
+    const grid = document.getElementById('picker-grid');
+    for (let i = 1; i <= 45; i++) {
+      const btn = document.createElement('button');
+      btn.className = 'p-num';
+      btn.id = 'pn-' + i;
+      btn.textContent = i;
+      btn.onclick = () => cycleNumber(i);
+      grid.appendChild(btn);
+    }
+    renderSaved();
+  }
+
+  function togglePicker() {
+    document.getElementById('picker-grid').classList.toggle('open');
+  }
+
+  function cycleNumber(n) {
+    let fix = parseNums('input-fixed');
+    let exc = parseNums('input-excluded');
+    if (fix.includes(n)) {
+      fix = fix.filter(x => x !== n);
+      exc = [...exc, n].sort((a,b)=>a-b);
+    } else if (exc.includes(n)) {
+      exc = exc.filter(x => x !== n);
+    } else {
+      fix = [...fix, n].sort((a,b)=>a-b);
+    }
+    document.getElementById('input-fixed').value = fix.join(', ');
+    document.getElementById('input-excluded').value = exc.join(', ');
+    syncPickerFromInputs();
+  }
+
+  function syncPickerFromInputs() {
+    const fix = parseNums('input-fixed');
+    const exc = parseNums('input-excluded');
+    for (let i = 1; i <= 45; i++) {
+      const el = document.getElementById('pn-' + i);
+      if (!el) continue;
+      el.classList.toggle('fix', fix.includes(i));
+      el.classList.toggle('exc', exc.includes(i) && !fix.includes(i));
+    }
+  }
+
+  function clearInputs() {
+    document.getElementById('input-fixed').value = '';
+    document.getElementById('input-excluded').value = '';
+    syncPickerFromInputs();
+  }
 
   function setMode(m) {
     currentMode = m;
@@ -161,6 +254,7 @@
   function applyQuickFixed(kind) {
     const arr = kind === 'hot' ? STATS.hot_15.slice(0, 2) : STATS.cold_gap.slice(0, 2);
     document.getElementById('input-fixed').value = arr.join(', ');
+    syncPickerFromInputs();
   }
 
   function parseNums(id) {
@@ -223,31 +317,21 @@
       if (isPaperLine(nums) || isArithmeticSeq(nums)) return [false, 0, []];
     }
 
-    // 8대 실측 통계 기반 점수 (최대 100점)
     let score = 42;
     const tags = [];
-    // 1. 총합 (121~155 = 42.5% 최다)
     if (sum >= 121 && sum <= 155) { score += 14; tags.push('총합 황금구간'); }
     else if (sum >= 100 && sum <= 175) { score += 8; }
-    // 2. 홀짝 & 고저 실제 출현 확률 반영
     score += Math.round((ODD_PROB[odd] || 0.01) * 32);
     score += Math.round((LOW_PROB[low] || 0.01) * 28);
     if (odd === 3 && low === 3) tags.push('홀짝·고저 3:3');
-    // 3. 소수(Prime) 개수 (1~3개 = 85.5%)
     score += Math.round((PRIME_PROB[primeCnt] || 0.01) * 20);
     if (primeCnt === 2) tags.push('소수 2개 균형');
-    // 4. 끝수합 18~35 (80% 집중)
     if (endSum >= 18 && endSum <= 35) score += 6;
-    // 5. 이월수(0~1개 81%) + 이웃수(1~2개 67%)
     if (carryCnt === 1) { score += 5; tags.push('이월수 포함'); }
     if (neighCnt >= 1 && neighCnt <= 2) { score += 6; tags.push('이웃수 반영'); }
-    // 6. 궁합수 동반 출현 보너스
-    let hasPair = false;
     for (const [a, b] of STATS.top_pairs) {
-      if (nums.includes(a) && nums.includes(b)) { hasPair = true; break; }
+      if (nums.includes(a) && nums.includes(b)) { score += 6; tags.push('역대 궁합수'); break; }
     }
-    if (hasPair) { score += 6; tags.push('역대 궁합수'); }
-    // 7. 복잡도·분산·독식
     if (ac >= 8 && ent >= 1.9) score += 6;
     if (bday <= 4) tags.push('남들과 안 겹침');
 
@@ -336,7 +420,6 @@
     if (currentMode === 'sa_covering') {
       let vPool = [...fixed];
       if (vPool.length < 12) {
-        // 핫넘버 + 이웃수 + 콜드넘버 조화 후보군
         const cands = [...STATS.hot_15.slice(0,5), ...STATS.neighbors.slice(0,4), ...STATS.cold_gap.slice(0,5), ...Array.from({length:45}, (_,i)=>i+1)];
         for (const c of cands) {
           if (!excluded.includes(c) && !vPool.includes(c) && vPool.length < 12) vPool.push(c);
@@ -443,7 +526,14 @@
       `;
       el.appendChild(card);
     });
-    document.getElementById('btn-copy').style.display = 'block';
+    document.getElementById('action-row').classList.add('open');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.opacity = '1';
+    setTimeout(() => { t.style.opacity = '0'; }, 1800);
   }
 
   function copyAll() {
@@ -451,12 +541,34 @@
 `;
     lastGames.forEach(g => { txt += `[${g.label}] ${g.nums.map(n => String(n).padStart(2,'0')).join(', ')}
 `; });
-    navigator.clipboard.writeText(txt).then(() => {
-      const t = document.getElementById('toast');
-      t.style.opacity = '1';
-      setTimeout(() => { t.style.opacity = '0'; }, 1800);
-    });
+    navigator.clipboard.writeText(txt).then(() => showToast('번호가 복사되었어요!'));
   }
+
+  function saveMySet() {
+    if (!lastGames.length) return;
+    const saved = JSON.parse(localStorage.getItem('smart_lotto_saved') || '[]');
+    const now = new Date().toLocaleDateString('ko-KR', { month:'numeric', day:'numeric' });
+    lastGames.forEach(g => saved.unshift({ date: now, nums: g.nums }));
+    localStorage.setItem('smart_lotto_saved', JSON.stringify(saved.slice(0, 15)));
+    renderSaved();
+    showToast('이번 주 번호함에 저장했어요!');
+  }
+
+  function renderSaved() {
+    const saved = JSON.parse(localStorage.getItem('smart_lotto_saved') || '[]');
+    const card = document.getElementById('saved-card');
+    const list = document.getElementById('saved-list');
+    if (!saved.length) { card.classList.remove('open'); return; }
+    card.classList.add('open');
+    list.innerHTML = saved.map(s => `<div class="saved-item"><span>${s.nums.map(n=>String(n).padStart(2,'0')).join(' · ')}</span><span style="color:#64748b;">${s.date}</span></div>`).join('');
+  }
+
+  function clearSaved() {
+    localStorage.removeItem('smart_lotto_saved');
+    renderSaved();
+  }
+
+  init();
 </script>
 </body>
 </html>
