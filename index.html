@@ -234,7 +234,7 @@
 <div class="toast" id="toast">완료되었어요!</div>
 
 <script>
-  const STATS = {"latest_draw": 1252, "latest_date": "2026-11-28", "latest_numbers": [9, 19, 23, 28, 33, 44], "latest_bonus": 43, "total_draws": 1252, "hot_15": [18, 13, 16, 23, 28, 38, 42, 2, 11, 19], "cold_gap": [17, 30, 3, 6, 15, 39, 12, 37, 20, 7], "carryover": [9, 19, 23, 28, 33, 44], "neighbors": [8, 10, 18, 20, 22, 24, 27, 29, 32, 34, 43, 45], "freq_15": {"2": 3, "13": 5, "18": 6, "32": 3, "38": 4, "42": 4, "11": 3, "22": 3, "33": 2, "36": 2, "19": 3, "20": 1, "31": 2, "44": 3, "7": 1, "16": 5, "23": 4, "24": 3, "43": 2, "4": 2, "10": 1, "41": 1, "9": 2, "1": 2, "26": 1, "34": 2, "5": 2, "25": 2, "28": 4, "27": 3, "8": 1, "14": 2, "21": 1, "45": 2, "35": 1, "29": 1, "40": 1}, "miss_gap": {"1": 2, "2": 3, "3": 22, "4": 7, "5": 2, "6": 17, "7": 11, "8": 5, "9": 0, "10": 10, "11": 3, "12": 16, "13": 8, "14": 1, "15": 17, "16": 3, "17": 26, "18": 1, "19": 0, "20": 12, "21": 5, "22": 5, "23": 0, "24": 6, "25": 3, "26": 8, "27": 2, "28": 0, "29": 1, "30": 24, "31": 10, "32": 7, "33": 0, "34": 3, "35": 3, "36": 4, "37": 15, "38": 4, "39": 17, "40": 1, "41": 10, "42": 4, "43": 9, "44": 0, "45": 1}, "top_pairs": [[11, 21, 34], [33, 40, 33], [37, 40, 31], [6, 38, 31], [1, 28, 31], [10, 31, 31], [12, 24, 31], [24, 27, 30], [34, 42, 30], [19, 21, 29], [14, 15, 29], [3, 13, 29], [13, 33, 29], [3, 20, 29], [3, 24, 29], [15, 34, 29], [12, 34, 29], [18, 31, 28], [13, 18, 28], [18, 38, 28], [12, 15, 28], [3, 27, 28], [6, 28, 28], [30, 34, 28], [18, 45, 28]]};
+  const STATS = {"latest_draw": 1252, "latest_date": "2026-11-28", "latest_numbers": [9, 19, 23, 28, 33, 44], "latest_bonus": 43, "total_draws": 1252, "hot_15": [18, 13, 16, 23, 28, 38, 42, 2, 11, 19, 22, 24, 27, 32, 44, 1, 4, 5, 9, 14, 25, 31, 33, 34, 36, 43, 45, 7, 8, 10, 20, 21, 26, 29, 35, 40, 41], "cold_gap": [17, 30, 3, 6, 15, 39, 12, 37, 20, 7, 10, 31, 41, 43, 13, 26, 4, 32, 24, 8, 21, 22, 36, 38, 42, 2, 11, 16, 25, 34, 35, 1, 5, 27, 14, 18, 29, 40, 45, 9, 19, 23, 28, 33, 44], "carryover": [9, 19, 23, 28, 33, 44], "neighbors": [8, 10, 18, 20, 22, 24, 27, 29, 32, 34, 43, 45], "freq_15": {"2": 3, "13": 5, "18": 6, "32": 3, "38": 4, "42": 4, "11": 3, "22": 3, "33": 2, "36": 2, "19": 3, "20": 1, "31": 2, "44": 3, "7": 1, "16": 5, "23": 4, "24": 3, "43": 2, "4": 2, "10": 1, "41": 1, "9": 2, "1": 2, "26": 1, "34": 2, "5": 2, "25": 2, "28": 4, "27": 3, "8": 1, "14": 2, "21": 1, "45": 2, "35": 1, "29": 1, "40": 1}, "miss_gap": {"1": 2, "2": 3, "3": 22, "4": 7, "5": 2, "6": 17, "7": 11, "8": 5, "9": 0, "10": 10, "11": 3, "12": 16, "13": 8, "14": 1, "15": 17, "16": 3, "17": 26, "18": 1, "19": 0, "20": 12, "21": 5, "22": 5, "23": 0, "24": 6, "25": 3, "26": 8, "27": 2, "28": 0, "29": 1, "30": 24, "31": 10, "32": 7, "33": 0, "34": 3, "35": 3, "36": 4, "37": 15, "38": 4, "39": 17, "40": 1, "41": 10, "42": 4, "43": 9, "44": 0, "45": 1}, "bayes_prob": {"1": 1.03, "2": 0.9471, "3": 1.03, "4": 0.9826, "5": 0.9294, "6": 0.9945, "7": 1.0241, "8": 0.953, "9": 0.8287, "10": 0.9767, "11": 1.0122, "12": 1.0773, "13": 1.101, "14": 1.0418, "15": 1.0182, "16": 1.0359, "17": 1.0241, "18": 1.0951, "19": 1.0359, "20": 1.03, "21": 1.0063, "22": 0.8879, "23": 0.9116, "24": 1.0122, "25": 0.9294, "26": 0.9945, "27": 1.101, "28": 0.9649, "29": 0.9412, "30": 0.9471, "31": 1.0241, "32": 0.882, "33": 1.0537, "34": 1.1247, "35": 0.9826, "36": 0.9945, "37": 1.0418, "38": 1.0478, "39": 1.0063, "40": 1.0478, "41": 0.9057, "42": 0.9649, "43": 1.0004, "44": 1.0004, "45": 1.0596}, "markov_scores": {"1": 1.0961, "2": 0.8921, "3": 1.0464, "4": 1.0622, "5": 0.8456, "6": 0.9898, "7": 1.0775, "8": 0.9115, "9": 0.9616, "10": 1.0003, "11": 0.968, "12": 1.0712, "13": 1.23, "14": 1.0302, "15": 0.9962, "16": 0.9732, "17": 1.089, "18": 1.0629, "19": 1.1026, "20": 1.0368, "21": 1.0148, "22": 0.8368, "23": 0.8903, "24": 0.964, "25": 0.9417, "26": 0.9907, "27": 1.1542, "28": 0.9507, "29": 0.9204, "30": 0.9641, "31": 0.9068, "32": 0.8368, "33": 1.153, "34": 1.2039, "35": 0.9493, "36": 0.9175, "37": 1.0355, "38": 1.0271, "39": 0.9726, "40": 0.9961, "41": 1.0596, "42": 0.9765, "43": 0.8629, "44": 0.9922, "45": 1.0394}, "top_pairs": [[11, 21, 34], [33, 40, 33], [37, 40, 31], [6, 38, 31], [1, 28, 31], [10, 31, 31], [12, 24, 31], [24, 27, 30], [34, 42, 30], [19, 21, 29], [14, 15, 29], [3, 13, 29], [13, 33, 29], [3, 20, 29], [3, 24, 29], [15, 34, 29], [12, 34, 29], [18, 31, 28], [13, 18, 28], [18, 38, 28], [12, 15, 28], [3, 27, 28], [6, 28, 28], [30, 34, 28], [18, 45, 28]]};
   const PRIMES = new Set([2,3,5,7,11,13,17,19,23,29,31,37,41,43]);
   const ODD_PROB = { 3: 0.332, 4: 0.265, 2: 0.228, 5: 0.079, 1: 0.067, 6: 0.015, 0: 0.014 };
   const LOW_PROB = { 3: 0.331, 2: 0.252, 4: 0.226, 1: 0.090, 5: 0.075, 0: 0.014, 6: 0.013 };
@@ -424,6 +424,11 @@
     for (const [a, b] of STATS.top_pairs) {
       if (nums.includes(a) && nums.includes(b)) { score += 6; tags.push('역대 궁합수'); break; }
     }
+    // 마르코프 전이행렬 + 베이지안 확률 보정
+    if (STATS.markov_scores) {
+      const mkAvg = nums.reduce((a, n) => a + (STATS.markov_scores[String(n)] || 1.0), 0) / 6;
+      if (mkAvg >= 1.03) { score += 4; tags.push('마르코프 전이 우수'); }
+    }
     if (ac >= 8 && ent >= 1.9) score += 5;
     if (bday <= 4) tags.push('남들과 안 겹침');
 
@@ -431,6 +436,7 @@
   }
 
   function runSACovering(vPool, b) {
+    // wlsm2 원리 기반 Clause-Weighting Local Search + Tabu Search
     const pick6 = () => {
       const copy = [...vPool];
       const res = [];
@@ -442,7 +448,16 @@
     };
     let blocks = Array.from({length: b}, pick6);
 
-    const scoreBlocks = (blks) => {
+    // 모든 3쌍(Triplet) 목록 생성 및 가중치(Breakout Weight) 초기화
+    const allTriplets = [];
+    for (let i = 0; i < vPool.length - 2; i++)
+      for (let j = i + 1; j < vPool.length - 1; j++)
+        for (let k = j + 1; k < vPool.length; k++)
+          allTriplets.push((vPool[i] << 12) | (vPool[j] << 6) | vPool[k]);
+    const clauseWeight = {};
+    for (const t of allTriplets) clauseWeight[t] = 1;
+
+    const evalSet = (blks) => {
       const cov = new Set();
       let statSum = 0;
       for (const blk of blks) {
@@ -451,38 +466,53 @@
             for (let k = j + 1; k < 6; k++)
               cov.add((blk[i] << 12) | (blk[j] << 6) | blk[k]);
         const [ok, qScore] = evaluateCombo(blk, true);
-        statSum += ok ? qScore * 0.08 : -4.0;
+        statSum += ok ? qScore * 0.09 : -4.5;
       }
-      return cov.size + statSum;
+      let wCov = 0;
+      for (const t of cov) wCov += (clauseWeight[t] || 1);
+      return { rawCov: cov.size, obj: wCov + statSum, cov };
     };
 
-    let cur = scoreBlocks(blocks);
+    let cur = evalSet(blocks);
     let best = blocks.map(x => [...x]);
-    let bestScore = cur;
-    let temp = 2.0;
-    const steps = 1200;
-    const cool = Math.pow(0.05 / temp, 1 / steps);
+    let bestRaw = cur.rawCov;
+    const tabu = new Map();
 
-    for (let s = 0; s < steps; s++) {
-      const bi = Math.floor(Math.random() * b);
+    for (let step = 0; step < 900; step++) {
+      const bi = step % b;
       const oldBlk = blocks[bi];
       const avail = vPool.filter(x => !oldBlk.includes(x));
       if (!avail.length) continue;
-      const outIdx = Math.floor(Math.random() * 6);
-      const inVal = avail[Math.floor(Math.random() * avail.length)];
-      const newBlk = [...oldBlk];
-      newBlk[outIdx] = inVal;
-      newBlk.sort((a,b)=>a-b);
-      blocks[bi] = newBlk;
-      const nxt = scoreBlocks(blocks);
-      const delta = nxt - cur;
-      if (delta >= 0 || Math.random() < Math.exp(delta / temp)) {
-        cur = nxt;
-        if (nxt > bestScore) { bestScore = nxt; best = blocks.map(x => [...x]); }
+
+      let bestMove = null;
+      let bestMoveObj = -1e9;
+      // 이웃 후보 10개 중 타부 제외 최선 스왑 탐색
+      for (let t = 0; t < 10; t++) {
+        const outIdx = Math.floor(Math.random() * 6);
+        const inVal = avail[Math.floor(Math.random() * avail.length)];
+        const tKey = bi + ':' + inVal;
+        if ((tabu.get(tKey) || 0) > step) continue;
+        const cand = [...oldBlk];
+        cand[outIdx] = inVal;
+        cand.sort((a,b)=>a-b);
+        blocks[bi] = cand;
+        const ev = evalSet(blocks);
+        if (ev.obj > bestMoveObj) { bestMoveObj = ev.obj; bestMove = { cand, ev, outVal: oldBlk[outIdx] }; }
+      }
+      if (bestMove) {
+        blocks[bi] = bestMove.cand;
+        cur = bestMove.ev;
+        tabu.set(bi + ':' + bestMove.outVal, step + 6);
+        if (cur.rawCov > bestRaw) { bestRaw = cur.rawCov; best = blocks.map(x => [...x]); }
       } else {
         blocks[bi] = oldBlk;
       }
-      temp *= cool;
+      // 매 40스텝마다 아직 미커버 3쌍 가중치 +1 (Breakout!)
+      if (step % 40 === 39) {
+        for (const tr of allTriplets) {
+          if (!cur.cov.has(tr)) clauseWeight[tr] = Math.min(8, (clauseWeight[tr] || 1) + 1);
+        }
+      }
     }
     return { blocks: best, vLen: vPool.length };
   }
@@ -662,7 +692,9 @@
     for (let n = 1; n <= 45; n++) {
       let w = 1.0;
       if (currentMode === 'stat_hybrid') {
-        w = 1.0 + 0.08 * Math.min(STATS.freq_15[n] || 0, 5) + ((STATS.miss_gap[n] || 0) >= 8 ? 0.18 : 0) + (STATS.carryover.includes(n) ? 0.15 : 0) + (STATS.neighbors.includes(n) ? 0.18 : 0);
+        const mk = STATS.markov_scores ? (STATS.markov_scores[String(n)] || 1.0) : 1.0;
+        const bp = STATS.bayes_prob ? (STATS.bayes_prob[String(n)] || 1.0) : 1.0;
+        w = (1.0 + 0.08 * Math.min(STATS.freq_15[n] || 0, 5) + ((STATS.miss_gap[n] || 0) >= 8 ? 0.18 : 0) + (STATS.carryover.includes(n) ? 0.15 : 0) + (STATS.neighbors.includes(n) ? 0.18 : 0)) * (0.7 + 0.3 * mk * bp);
       } else if (currentMode === 'ev_balance' && n >= 32) w = 1.15;
       baseW[n] = w;
     }
