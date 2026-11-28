@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>스마트 로또 6/45 PRO · 수학 커버링(SA) 엔진</title>
+  <title>스마트 로또 6/45 · 똑똑한 번호 생성기</title>
   <style>
     :root {
       --bg: #08111f;
@@ -20,31 +20,28 @@
     body { background: radial-gradient(circle at top, #132544 0%, var(--bg) 55%); color: var(--text); display: flex; justify-content: center; padding: 16px 14px 48px; min-height: 100vh; }
     .wrap { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 14px; }
     header { text-align: center; padding: 8px 0 4px; }
-    header h1 { font-size: 21px; font-weight: 800; letter-spacing: -0.4px; }
-    header p { font-size: 12px; color: var(--sub); margin-top: 4px; }
+    header h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.4px; }
+    header p { font-size: 13px; color: var(--sub); margin-top: 4px; }
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 15px; box-shadow: 0 10px 26px rgba(0,0,0,0.28); }
     .stat-banner { display: flex; flex-direction: column; gap: 8px; background: linear-gradient(135deg, #102342, #0c192e); }
     .stat-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--sub); }
-    .badge { background: rgba(139,92,246,0.22); color: #ddd6fe; border: 1px solid rgba(139,92,246,0.45); padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge { background: rgba(59,130,246,0.18); color: #93c5fd; border: 1px solid rgba(59,130,246,0.35); padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-    .chip { font-size: 11px; padding: 4px 8px; border-radius: 8px; background: var(--card-2); border: 1px solid var(--line); color: #cbd5e1; cursor: pointer; }
+    .chip { font-size: 11px; padding: 5px 9px; border-radius: 8px; background: var(--card-2); border: 1px solid var(--line); color: #cbd5e1; cursor: pointer; }
     .chip strong { color: #fff; }
-    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .mode-btn { text-align: left; padding: 10px; border-radius: 11px; border: 1px solid var(--line); background: var(--card-2); color: var(--sub); cursor: pointer; transition: all 0.15s; }
-    .mode-btn.active { border-color: var(--accent); background: rgba(59,130,246,0.16); color: #fff; }
-    .mode-btn.sa.active { border-color: var(--purple); background: rgba(139,92,246,0.18); }
+    .section-label { font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 8px; }
+    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .mode-btn { text-align: left; padding: 11px; border-radius: 11px; border: 1px solid var(--line); background: var(--card-2); color: var(--sub); cursor: pointer; transition: all 0.15s; }
+    .mode-btn.active { border-color: var(--accent); background: rgba(59,130,246,0.18); color: #fff; }
     .mode-btn .m-title { font-size: 13px; font-weight: 800; display: block; }
-    .mode-btn .m-desc { font-size: 11px; color: var(--sub); margin-top: 2px; display: block; }
+    .mode-btn .m-desc { font-size: 11px; color: var(--sub); margin-top: 3px; display: block; line-height: 1.35; }
     .mode-btn.active .m-desc { color: #bfdbfe; }
-    .mode-btn.sa.active .m-desc { color: #ddd6fe; }
-    .sa-panel { display: none; margin-bottom: 10px; padding: 10px; border-radius: 10px; background: rgba(139,92,246,0.1); border: 1px solid rgba(139,92,246,0.3); font-size: 11px; color: #ddd6fe; }
-    .sa-panel.open { display: block; }
     .row { display: flex; gap: 8px; margin-bottom: 10px; }
     .field { flex: 1; display: flex; flex-direction: column; gap: 4px; }
     .field label { font-size: 11px; color: var(--sub); font-weight: 600; }
     .field input, .field select { background: var(--card-2); border: 1px solid var(--line); border-radius: 9px; padding: 9px 10px; color: #fff; font-size: 13px; outline: none; width: 100%; }
     .field input:focus { border-color: var(--accent); }
-    .btn-gen { width: 100%; padding: 14px; border-radius: 12px; border: none; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 18px rgba(37,99,235,0.35); }
+    .btn-gen { width: 100%; padding: 15px; border-radius: 12px; border: none; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 18px rgba(37,99,235,0.35); margin-top: 4px; }
     .btn-gen:active { transform: scale(0.985); }
     .error-box { display: none; margin-top: 10px; padding: 10px; border-radius: 10px; background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.4); color: #fca5a5; font-size: 12px; }
     .summary-bar { display: none; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 12px; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.32); font-size: 12px; color: #a7f3d0; gap: 8px; flex-wrap: wrap; }
@@ -52,7 +49,7 @@
     .game { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 13px; display: flex; flex-direction: column; gap: 9px; }
     .g-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
     .g-title { font-weight: 800; color: #e2e8f0; }
-    .g-score { font-weight: 700; color: #6ee7b7; font-size: 11px; }
+    .g-score { font-weight: 700; color: #6ee7b7; font-size: 12px; }
     .balls { display: flex; justify-content: space-between; gap: 6px; }
     .ball { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: #fff; box-shadow: inset -2px -2px 6px rgba(0,0,0,0.35), 0 3px 8px rgba(0,0,0,0.28); }
     .c1 { background: linear-gradient(135deg, #f59e0b, #d97706); }
@@ -62,92 +59,89 @@
     .c5 { background: linear-gradient(135deg, #10b981, #047857); }
     .g-meta { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--sub); gap: 8px; flex-wrap: wrap; }
     .g-tags { color: #93c5fd; }
-    .paper-toggle { background: none; border: 1px solid var(--line); color: var(--sub); border-radius: 7px; padding: 3px 8px; font-size: 11px; cursor: pointer; }
+    .paper-toggle { background: none; border: 1px solid var(--line); color: var(--sub); border-radius: 7px; padding: 4px 9px; font-size: 11px; cursor: pointer; }
     .paper-grid { display: none; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 6px; padding: 8px; background: var(--card-2); border-radius: 10px; }
     .paper-grid.open { display: grid; }
     .p-cell { text-align: center; font-size: 11px; padding: 5px 0; border-radius: 5px; border: 1px solid #1e293b; color: #475569; }
     .p-cell.on { background: var(--accent); border-color: #60a5fa; color: #fff; font-weight: 800; }
-    .btn-copy { display: none; width: 100%; padding: 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--card); color: #cbd5e1; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-copy { display: none; width: 100%; padding: 13px; border-radius: 11px; border: 1px solid var(--line); background: var(--card); color: #cbd5e1; font-size: 13px; font-weight: 700; cursor: pointer; }
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--accent-2); color: #052e16; padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 800; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
   </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>🎰 스마트 로또 6/45 PRO</h1>
-    <p>1~1252회 실데이터 · SA 커버링 디자인 &amp; 엔트로피 엔진</p>
+    <h1>🎰 스마트 로또 6/45</h1>
+    <p>역대 1252회 당첨 데이터를 분석해 똑똑하게 뽑아드려요</p>
   </header>
 
   <div class="card stat-banner">
     <div class="stat-top">
-      <span>최근 추첨: <strong>1252회</strong> (2026-11-28)</span>
-      <span class="badge">L(v,6,3,6) SA 솔버 탑재</span>
+      <span>지난주 당첨: <strong>1252회</strong> (2026-11-28)</span>
+      <span class="badge">최신 데이터 반영</span>
     </div>
     <div style="font-size:13px; font-weight:700; color:#e2e8f0;">
-      당첨번호: 9 · 19 · 23 · 28 · 33 · 44 + 보너스 43
+      9 · 19 · 23 · 28 · 33 · 44 + 보너스 43
     </div>
     <div class="chips">
-      <div class="chip" onclick="applyQuickFixed('hot')">🔥 최근15회 핫: <strong>18, 13, 16, 23, 28</strong> (탭해 고정)</div>
-      <div class="chip" onclick="applyQuickFixed('cold')">❄️ 장기 미출현: <strong>17, 30, 3, 6, 15</strong></div>
+      <div class="chip" onclick="applyQuickFixed('hot')">🔥 요즘 자주 나온 번호: <strong>18, 13, 16, 23, 28</strong> (눌러서 넣기)</div>
+      <div class="chip" onclick="applyQuickFixed('cold')">❄️ 오래 안 나온 번호: <strong>17, 30, 3, 6, 15</strong></div>
     </div>
   </div>
 
   <div class="card">
+    <div class="section-label">어떻게 뽑을까요?</div>
     <div class="mode-grid">
-      <button class="mode-btn sa active" data-mode="sa_covering" onclick="setMode('sa_covering')">
-        <span class="m-title">🧬 수학 커버링(SA)</span>
-        <span class="m-desc">담금질 기법 3쌍 커버 극대화</span>
+      <button class="mode-btn active" data-mode="sa_covering" onclick="setMode('sa_covering')">
+        <span class="m-title">🏆 당첨 확률 집중</span>
+        <span class="m-desc">핵심 번호로 5등·4등 당첨률을 높여요</span>
       </button>
       <button class="mode-btn" data-mode="ev_balance" onclick="setMode('ev_balance')">
-        <span class="m-title">🎯 독식 균형</span>
-        <span class="m-desc">AC≥7·생일몰빵·일직선 회피</span>
+        <span class="m-title">💰 당첨금 지키기</span>
+        <span class="m-desc">남들이 많이 찍는 흔한 번호를 피해요</span>
       </button>
       <button class="mode-btn" data-mode="coverage" onclick="setMode('coverage')">
-        <span class="m-title">🧩 30칸 풀커버</span>
-        <span class="m-desc">5게임 번호 중복 최소화</span>
+        <span class="m-title">🌈 골고루 분산</span>
+        <span class="m-desc">5게임 번호가 겹치지 않게 깔아줘요</span>
       </button>
       <button class="mode-btn" data-mode="stat_hybrid" onclick="setMode('stat_hybrid')">
-        <span class="m-title">📊 통계 하이브리드</span>
-        <span class="m-desc">핫·콜드·이월수 가중 결합</span>
+        <span class="m-title">📈 최근 흐름 반영</span>
+        <span class="m-desc">자주 나온 번호와 안 나온 번호를 섞어요</span>
       </button>
-    </div>
-
-    <div class="sa-panel open" id="sa-panel">
-      <strong>🧬 L(v,6,3,6) Simulated Annealing(담금질 기법):</strong> 후보군 12~14개(고정수+핵심후보)에서 모든 3쌍 조합의 미커버율을 최소화해, 후보군 적중 시 5등·4등 보장률을 수학적으로 극대화합니다.
     </div>
 
     <div class="row">
       <div class="field">
-        <label>고정수 / 후보수 (쉼표 구분)</label>
-        <input type="text" id="input-fixed" placeholder="SA모드는 6~14개 후보도 가능" />
+        <label>꼭 넣고 싶은 번호 (비워도 돼요)</label>
+        <input type="text" id="input-fixed" placeholder="예: 7, 14" />
       </div>
       <div class="field">
-        <label>제외수 (쉼표 구분)</label>
+        <label>빼고 싶은 번호 (비워도 돼요)</label>
         <input type="text" id="input-excluded" placeholder="예: 4, 22" />
       </div>
     </div>
 
     <div class="row">
       <div class="field">
-        <label>게임 수</label>
+        <label>몇 게임 뽑을까요?</label>
         <select id="select-count">
-          <option value="5" selected>5게임 (1세트 · 5,000원)</option>
-          <option value="1">1게임</option>
-          <option value="10">10게임</option>
+          <option value="5" selected>5게임 (5,000원 · 추천)</option>
+          <option value="1">1게임 (1,000원)</option>
+          <option value="10">10게임 (10,000원)</option>
         </select>
       </div>
     </div>
 
-    <button class="btn-gen" onclick="generate()">✨ 수학적 최적화 번호 생성</button>
+    <button class="btn-gen" onclick="generate()">✨ 번호 추천 받기</button>
     <div class="error-box" id="error-box"></div>
   </div>
 
   <div class="summary-bar" id="summary-bar"></div>
   <div class="results" id="results"></div>
-  <button class="btn-copy" id="btn-copy" onclick="copyAll()">📋 전체 결과 복사</button>
+  <button class="btn-copy" id="btn-copy" onclick="copyAll()">📋 번호 전체 복사하기</button>
 </div>
 
-<div class="toast" id="toast">클립보드에 복사되었습니다!</div>
+<div class="toast" id="toast">번호가 복사되었어요!</div>
 
 <script>
   const STATS = {"latest_draw": 1252, "latest_date": "2026-11-28", "latest_numbers": [9, 19, 23, 28, 33, 44], "latest_bonus": 43, "total_draws": 1252, "hot_15": [18, 13, 16, 23, 28, 38, 42, 2, 11, 19], "cold_gap": [17, 30, 3, 6, 15, 39, 12, 37, 20, 7], "carryover": [9, 19, 23, 28, 33, 44], "neighbors": [8, 10, 18, 20, 22, 24, 27, 29, 32, 34, 43, 45], "freq_15": {"2": 3, "13": 5, "18": 6, "32": 3, "38": 4, "42": 4, "11": 3, "22": 3, "33": 2, "36": 2, "19": 3, "20": 1, "31": 2, "44": 3, "7": 1, "16": 5, "23": 4, "24": 3, "43": 2, "4": 2, "10": 1, "41": 1, "9": 2, "1": 2, "26": 1, "34": 2, "5": 2, "25": 2, "28": 4, "27": 3, "8": 1, "14": 2, "21": 1, "45": 2, "35": 1, "29": 1, "40": 1}, "miss_gap": {"1": 2, "2": 3, "3": 22, "4": 7, "5": 2, "6": 17, "7": 11, "8": 5, "9": 0, "10": 10, "11": 3, "12": 16, "13": 8, "14": 1, "15": 17, "16": 3, "17": 26, "18": 1, "19": 0, "20": 12, "21": 5, "22": 5, "23": 0, "24": 6, "25": 3, "26": 8, "27": 2, "28": 0, "29": 1, "30": 24, "31": 10, "32": 7, "33": 0, "34": 3, "35": 3, "36": 4, "37": 15, "38": 4, "39": 17, "40": 1, "41": 10, "42": 4, "43": 9, "44": 0, "45": 1}};
@@ -157,7 +151,6 @@
   function setMode(m) {
     currentMode = m;
     document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
-    document.getElementById('sa-panel').classList.toggle('open', m === 'sa_covering');
   }
 
   function applyQuickFixed(kind) {
@@ -178,7 +171,6 @@
   }
 
   function calcEntropy(nums) {
-    // 5개 구간(1~10, 11~20, 21~30, 31~40, 41~45) 분포 섀넌 엔트로피
     const cnt = [0,0,0,0,0];
     for (const n of nums) cnt[Math.floor((n - 1) / 10)]++;
     let h = 0;
@@ -222,16 +214,15 @@
 
     let score = 58;
     const tags = [];
-    if (sum >= 115 && sum <= 165) { score += 10; tags.push('황금총합'); } else if (sum >= 95 && sum <= 180) score += 5;
-    if (ac >= 8) { score += 12; tags.push('AC ' + ac); } else if (ac === 7) score += 6;
-    if (ent >= 1.9) { score += 8; tags.push('고엔트로피'); }
-    if (odd === 3 && low === 3) { score += 7; tags.push('균형 3:3'); }
-    if (bday <= 4) { score += 5; tags.push('독식우위'); }
+    if (sum >= 115 && sum <= 165) { score += 10; tags.push('균형 잡힌 합계'); } else if (sum >= 95 && sum <= 180) score += 5;
+    if (ac >= 8) { score += 12; tags.push('간격 고름'); } else if (ac === 7) score += 6;
+    if (ent >= 1.9) { score += 8; tags.push('구간 골고루'); }
+    if (odd === 3 && low === 3) { score += 7; tags.push('홀짝 3:3'); }
+    if (bday <= 4) { score += 5; tags.push('남들과 안 겹침'); }
     return [true, Math.min(100, score), tags];
   }
 
   function runSACovering(vPool, b) {
-    // L(v, 6, 3, 6) Simulated Annealing: b개 블록의 3-subset 커버리지 최대화
     const pick6 = () => {
       const copy = [...vPool];
       const res = [];
@@ -285,18 +276,7 @@
       }
       temp *= cool;
     }
-
-    // 3쌍 총수 대비 커버율 계산
-    const n = vPool.length;
-    const total3 = (n * (n - 1) * (n - 2)) / 6;
-    const cov3 = new Set();
-    for (const blk of best)
-      for (let i = 0; i < 4; i++)
-        for (let j = i + 1; j < 5; j++)
-          for (let k = j + 1; k < 6; k++)
-            cov3.add((blk[i] << 12) | (blk[j] << 6) | blk[k]);
-
-    return { blocks: best, covCount: cov3.size, total3, vLen: n };
+    return { blocks: best, vLen: vPool.length };
   }
 
   function weightedPick(pool, weights) {
@@ -316,7 +296,7 @@
 
     const conflict = fixed.filter(n => excluded.includes(n));
     if (conflict.length) {
-      errEl.textContent = '고정수와 제외수가 겹칩니다: ' + conflict.join(', ');
+      errEl.textContent = '넣을 번호와 뺄 번호가 겹칩니다: ' + conflict.join(', ');
       errEl.style.display = 'block';
       return;
     }
@@ -331,28 +311,28 @@
         vPool.sort((a,b)=>a-b);
       }
       if (vPool.length < 6) {
-        errEl.textContent = '후보 번호가 6개 이상 필요합니다.';
+        errEl.textContent = '후보 번호가 6개 이상 필요해요.';
         errEl.style.display = 'block';
         return;
       }
       const sa = runSACovering(vPool, count);
       lastGames = sa.blocks.map((nums, idx) => {
         const [, score, tags] = evaluateCombo(nums, false);
-        return { label: String.fromCharCode(65 + idx), nums, score, tags: [...tags, 'SA최적화'] };
+        return { label: String.fromCharCode(65 + idx), nums, score, tags };
       });
-      renderResults(`SA 3쌍 커버: ${sa.covCount}/${sa.total3} (${(sa.covCount/sa.total3*100).toFixed(1)}%) · 후보 ${sa.vLen}개`);
+      renderResults(`핵심 ${sa.vLen}개 번호 집중 조합 완료`);
       return;
     }
 
     if (fixed.length > 5) {
-      errEl.textContent = '일반 모드에서는 고정수를 최대 5개까지 지정할 수 있습니다. (6개 이상 후보는 SA 모드를 사용하세요)';
+      errEl.textContent = '꼭 넣을 번호는 최대 5개까지 고를 수 있어요.';
       errEl.style.display = 'block';
       return;
     }
     const fullPool = [];
     for (let i = 1; i <= 45; i++) if (!fixed.includes(i) && !excluded.includes(i)) fullPool.push(i);
     if (fullPool.length < 6 - fixed.length) {
-      errEl.textContent = '제외수가 너무 많아 6개 번호를 만들 수 없습니다.';
+      errEl.textContent = '뺀 번호가 너무 많아서 6개를 뽑을 수 없어요.';
       errEl.style.display = 'block';
       return;
     }
@@ -393,7 +373,7 @@
       lastGames.push({ label: String.fromCharCode(65 + g), nums: best, score: bestScore, tags: bestTags });
       for (const n of best) used[n] = (used[n] || 0) + 1;
     }
-    renderResults('스마트 필터 통과');
+    renderResults('추천 조건 모두 통과');
   }
 
   function ballCls(n) {
@@ -404,15 +384,12 @@
     const uniqueCnt = new Set(lastGames.flatMap(g => g.nums)).size;
     const sumBar = document.getElementById('summary-bar');
     sumBar.style.display = 'flex';
-    sumBar.innerHTML = `<span>고유 번호: <strong>${uniqueCnt} / ${lastGames.length * 6}개</strong></span><span>${note}</span>`;
+    sumBar.innerHTML = `<span>서로 다른 번호 <strong>${uniqueCnt}개</strong> 사용</span><span>${note}</span>`;
 
     const el = document.getElementById('results');
     el.innerHTML = '';
     lastGames.forEach((g, idx) => {
-      const sum = g.nums.reduce((a,b)=>a+b, 0);
       const odd = g.nums.filter(n => n % 2 === 1).length;
-      const ac = calcAC(g.nums);
-      const ent = calcEntropy(g.nums).toFixed(2);
       const balls = g.nums.map(n => `<div class="ball ${ballCls(n)}">${n}</div>`).join('');
       let paperCells = '';
       for (let i = 1; i <= 45; i++) paperCells += `<div class="p-cell ${g.nums.includes(i) ? 'on' : ''}">${i}</div>`;
@@ -420,13 +397,13 @@
       card.className = 'game';
       card.innerHTML = `
         <div class="g-head">
-          <span class="g-title">GAME ${g.label} · 합 ${sum} · 홀짝 ${odd}:${6-odd} · AC ${ac} · H ${ent}</span>
-          <span class="g-score">품질 ${g.score}점</span>
+          <span class="g-title">${g.label}게임 · 홀짝 ${odd}:${6-odd}</span>
+          <span class="g-score">추천 ${g.score}점</span>
         </div>
         <div class="balls">${balls}</div>
         <div class="g-meta">
-          <span class="g-tags">${g.tags.join(' · ') || '균형 조합'}</span>
-          <button class="paper-toggle" onclick="document.getElementById('pg-${idx}').classList.toggle('open')">용지 위치</button>
+          <span class="g-tags">${g.tags.slice(0,3).join(' · ') || '균형 조합'}</span>
+          <button class="paper-toggle" onclick="document.getElementById('pg-${idx}').classList.toggle('open')">용지 위치 보기</button>
         </div>
         <div class="paper-grid" id="pg-${idx}">${paperCells}</div>
       `;
@@ -436,7 +413,7 @@
   }
 
   function copyAll() {
-    let txt = `[스마트 로또 6/45 PRO - ${currentMode}]
+    let txt = `[스마트 로또 6/45 추천 번호]
 `;
     lastGames.forEach(g => { txt += `[${g.label}] ${g.nums.map(n => String(n).padStart(2,'0')).join(', ')}
 `; });
